@@ -1,0 +1,6 @@
+# Archived files not used by the paper pipeline (contains non-paper patient data - never commit)
+_archive_not_in_paper/
+# Large model checkpoint
+*.ckpt
+__pycache__/
+.ipynb_checkpoints/

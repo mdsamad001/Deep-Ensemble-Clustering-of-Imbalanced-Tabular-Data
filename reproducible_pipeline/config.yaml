@@ -1,0 +1,82 @@
+project_name: imbalance_openml_reproducible
+base_seed: 42
+
+openml_ids:
+  - 3
+  - 15
+  - 31
+  - 37
+  - 44
+  - 50
+  - 151
+  - 1049
+  - 1050
+  - 1063
+  - 1067
+  - 1068
+  - 1464
+  - 1480
+  - 1510
+  - 40994
+
+ratios: [1, 2, 3, 5, 7, 10, 15]
+
+methods:
+  - kmeans
+  - gmm
+  - gceals
+  - kgg
+  - idc
+  - tabclustpfn
+  - soft_silhouette
+  - qgrl
+
+model_seeds: [0]
+
+paths:
+  canonical_data: reproducible_pipeline/data
+  results: reproducible_pipeline/results
+  plots: reproducible_pipeline/plots
+  tmp: reproducible_pipeline/tmp
+  gceals_root: G-CEALS K-means GMM
+  idc_root: idc
+  tabclustpfn_root: TabClustPFN/run_pdk
+  soft_silhouette_root: Soft_SIlhouette_Server_dgx
+  qgrl_root: Server_2 QGRL/changes_pdk
+
+runtime:
+  device: cuda:0
+  cpu_device: cpu
+  python: python
+
+gceals:
+  pretrain_epochs: 10000
+  finetune_epochs: 10000
+  batch_size: 256
+  batch_size_pretrain: 256
+  l_rate: 1e-5
+  gamma: 0.1
+  stop_w_factor: 0.1
+  exclude_lds: [12]
+
+kmeans_gmm:
+  scale: true
+
+idc:
+  cfg: cfg/cfg_1510.yaml
+
+tabclustpfn:
+  checkpoint: step-10000.ckpt
+  num_clusters: 2
+  output_subdir: results/imbalanced_reproducible
+
+soft_silhouette:
+  n_runs: 1
+  batch_size: 256
+  latent_dim: 10
+  pretrain_epochs: 1000
+  train_epochs: 100
+
+qgrl:
+  max_pm_samples: 2500
+  skip_ids: []

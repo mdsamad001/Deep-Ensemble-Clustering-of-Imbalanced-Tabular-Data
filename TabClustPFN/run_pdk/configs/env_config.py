@@ -1,0 +1,1 @@
+R_HOME_PATH = '/home/cida-lab-2/miniconda3/envs/functorch_cud11/lib/R'
